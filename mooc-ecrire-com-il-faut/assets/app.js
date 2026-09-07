@@ -85,20 +85,45 @@ async function validateId(){
 function updateIdBar(){
   const bar = document.getElementById('ecr-idbar-text');
   const btn = document.getElementById('ecr-idbar-btn');
+  const logoutBtn = document.getElementById('ecr-idbar-logout');
   if (!bar) return;
   if (!sb){
     bar.textContent = "Connexion indisponible pour le moment — votre texte reste enregistré dans ce navigateur.";
     if (btn) btn.style.display = 'none';
+    if (logoutBtn) logoutBtn.hidden = true;
     return;
   }
   if (btn) btn.style.display = '';
   if (studentId && studentPseudo){
     bar.textContent = 'Identifié(e) comme ' + studentPseudo;
     if (btn) btn.textContent = 'Changer';
+    if (logoutBtn) logoutBtn.hidden = false;
   } else {
     bar.textContent = "Vous n'êtes pas identifié(e) — votre brouillon reste local jusqu'à ce que vous vous identifiiez.";
     if (btn) btn.textContent = "S'identifier";
+    if (logoutBtn) logoutBtn.hidden = true;
   }
+}
+
+// ── Déconnexion (utile sur poste partagé, ou pour changer d'identifiant) ──
+function logout(){
+  try {
+    localStorage.removeItem('s300_sid');
+    localStorage.removeItem('s300_pseudo');
+    localStorage.removeItem('s300_code');
+  } catch(e){}
+  studentId = null;
+  studentPseudo = null;
+  updateIdBar();
+  const ta = document.getElementById('ecr-texte');
+  if (ta){
+    ta.value = '';
+    updateCount();
+  }
+  const fb = document.getElementById('ecr-feedback');
+  if (fb){ fb.hidden = true; fb.innerHTML = ''; }
+  const st = document.getElementById('ecr-status');
+  if (st) st.textContent = '';
 }
 
 // ── Brouillon local (avant identification / filet de sécurité) ──
@@ -231,6 +256,7 @@ window.ecrCloseIdModal = closeIdModal;
 window.ecrValidateId = validateId;
 window.ecrSave = ecrSave;
 window.ecrCheck = ecrCheck;
+window.ecrLogout = logout;
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);

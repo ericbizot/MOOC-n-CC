@@ -132,7 +132,10 @@
     <h2>Votre rédaction</h2>
     <div id="ecr-idbar" class="ecr-idbar">
       <span id="ecr-idbar-text">Chargement…</span>
-      <button type="button" id="ecr-idbar-btn" class="ecr-btn ecr-btn--ghost" onclick="ecrOpenIdModal()">S'identifier</button>
+      <div class="ecr-idbar-btns">
+        <button type="button" id="ecr-idbar-btn" class="ecr-btn ecr-btn--ghost" onclick="ecrOpenIdModal()">S'identifier</button>
+        <button type="button" id="ecr-idbar-logout" class="ecr-btn ecr-btn--ghost" onclick="ecrLogout()" hidden>Se déconnecter</button>
+      </div>
     </div>
     <textarea id="ecr-texte" class="ecr-textarea" rows="10" placeholder="Rédigez ici votre production pour cette séance…"></textarea>
     <div class="ecr-toolbar">
