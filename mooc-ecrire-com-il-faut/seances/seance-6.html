@@ -121,6 +121,25 @@
     </ul>
   </section>
 
+  <section class="block redaction" id="ecr-block">
+    <h2>Votre rédaction</h2>
+    <div id="ecr-idbar" class="ecr-idbar">
+      <span id="ecr-idbar-text">Chargement…</span>
+      <button type="button" id="ecr-idbar-btn" class="ecr-btn ecr-btn--ghost" onclick="ecrOpenIdModal()">S'identifier</button>
+    </div>
+    <textarea id="ecr-texte" class="ecr-textarea" rows="10" placeholder="Rédigez ici votre production pour cette séance…"></textarea>
+    <div class="ecr-toolbar">
+      <span id="ecr-count" class="ecr-count">0 mot</span>
+      <div class="ecr-actions">
+        <button type="button" class="ecr-btn" onclick="ecrCheck(6)">Vérifier orthographe &amp; grammaire</button>
+        <button type="button" class="ecr-btn" onclick="ecrSave(6, 'brouillon')">Enregistrer le brouillon</button>
+        <button type="button" class="ecr-btn ecr-btn--primary" onclick="ecrSave(6, 'rendu')">Rendre mon travail</button>
+      </div>
+    </div>
+    <div id="ecr-feedback" class="ecr-feedback" hidden></div>
+    <p id="ecr-status" class="ecr-status"></p>
+  </section>
+
   <nav class="seance-nav">
     <a class="seance-nav__link seance-nav__link--prev" href="seance-5.html">← Séance 5<br><span>« Le silence qui coûte cher » — l'email de relance</span></a>
     <a class="seance-nav__link seance-nav__link--next" href="seance-7.html">Séance 7 →<br><span>« Qui a dit quoi ? » — le compte-rendu de réunion</span></a>
@@ -131,7 +150,11 @@
 <footer class="site-footer">
   <div class="wrap">
     <p>Atelier d'écriture professionnelle — MOOC n°9 de <strong>yapluka-edu.fr</strong>. Chaque défi est volontairement surabondant : allez aussi loin que le temps le permet.</p>
+    <p><a href="../../ecriture-profs/index.html">Espace enseignant</a></p>
   </div>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>window.ECR_SEANCE = 6;</script>
+<script src="../assets/app.js"></script>
 </body>
 </html>

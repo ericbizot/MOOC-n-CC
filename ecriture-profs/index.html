@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Écrire Com'il faut — Espace enseignant</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1F3864;--navy-dark:#152744;--gold:#B08D57;--gold-light:#EFE6D8;--red:#A6192E;
+  --bg:#F2EFEA;--bg2:#fff;--bg3:#F7F5F1;--bd:#E1DDD4;--t1:#22262B;--t2:#4B5056;--t3:#8A8F96;--ok:#1a6b3a;
+}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;}
+/* AUTH */
+#auth-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.auth-card{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:36px;width:100%;max-width:400px;box-shadow:0 8px 30px rgba(31,56,100,0.10);}
+.auth-top{height:4px;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:14px 14px 0 0;margin:-36px -36px 28px;}
+.auth-logo{font-size:22px;font-weight:700;color:var(--navy);}
+.auth-sub{font-size:13px;color:var(--t3);margin:2px 0 24px;}
+.auth-note{font-size:12px;color:var(--t3);margin-top:14px;line-height:1.5;}
+.auth-tabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:22px;}
+.auth-tab{flex:1;padding:9px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;color:var(--t3);border:none;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;font-family:inherit;}
+.auth-tab.on{color:var(--navy);border-bottom-color:var(--navy);}
+.form-group{margin-bottom:14px;}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:5px;}
+.form-input{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:7px;font-size:14px;background:var(--bg3);color:var(--t1);outline:none;font-family:inherit;}
+.form-input:focus{border-color:var(--navy);}
+textarea.form-input{resize:vertical;}
+.btn-primary{width:100%;padding:11px;background:var(--navy);color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px;}
+.btn-primary:hover{background:var(--navy-dark);}
+.auth-error{font-size:12px;color:var(--red);margin-top:8px;min-height:16px;}
+/* APP */
+#app-screen{display:none;flex-direction:column;min-height:100vh;}
+.app-header{background:var(--bg2);border-bottom:1px solid var(--bd);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;}
+.app-logo{font-size:18px;font-weight:700;color:var(--navy);}
+.app-logo span{color:var(--gold);}
+.app-teacher{font-size:13px;color:var(--t3);margin-left:auto;}
+.btn-sm{padding:6px 13px;font-size:12px;font-weight:600;border-radius:6px;cursor:pointer;border:1px solid var(--bd);background:transparent;color:var(--t2);font-family:inherit;}
+.btn-sm:hover{background:var(--bg3);}
+.app-body{display:flex;flex:1;}
+.sidebar{width:230px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--bd);padding:18px 14px;display:flex;flex-direction:column;gap:5px;min-height:calc(100vh - 56px);}
+.sidebar-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding:4px 8px;margin-top:2px;}
+.class-item{padding:9px 11px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:2px;}
+.class-item:hover{background:var(--bg3);}
+.class-item.on{background:var(--gold-light);border-left:3px solid var(--gold);padding-left:8px;}
+.class-item-name{font-size:13px;font-weight:600;}
+.class-item-code{font-size:11px;color:var(--t3);font-family:monospace;}
+.btn-new-class{margin-top:auto;padding:10px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;}
+.btn-new-class:hover{background:var(--navy-dark);}
+.main{flex:1;padding:26px;overflow-y:auto;}
+.welcome-state{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px;color:var(--t3);text-align:center;gap:10px;}
+.class-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap;}
+.class-title{font-size:22px;font-weight:700;}
+.class-code-badge{font-size:12px;font-family:monospace;padding:4px 10px;background:var(--gold-light);color:#7A5F35;border:1px solid var(--gold);border-radius:20px;}
+.stats-row{display:flex;gap:12px;margin-bottom:22px;flex-wrap:wrap;}
+.stat-card{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:14px 18px;min-width:110px;}
+.stat-n{font-size:26px;font-weight:700;color:var(--navy);}
+.stat-l{font-size:11px;color:var(--t3);margin-top:2px;text-transform:uppercase;letter-spacing:.03em;}
+.section-title{font-size:14px;font-weight:700;color:var(--t2);margin-bottom:10px;}
+.students-table-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:24px;}
+.students-table{width:100%;border-collapse:collapse;font-size:13px;}
+.students-table th{padding:10px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);background:var(--bg3);border-bottom:1px solid var(--bd);}
+.students-table td{padding:10px 14px;border-bottom:1px solid var(--bg3);}
+.students-table tr:last-child td{border-bottom:none;}
+.students-table tbody tr:hover td{background:var(--bg3);cursor:pointer;}
+.progress-bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;width:110px;}
+.progress-fill{height:100%;background:var(--navy);}
+.btn-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);cursor:pointer;margin-bottom:16px;background:none;border:none;padding:0;font-family:inherit;}
+.btn-back:hover{color:var(--t1);}
+.seances-table-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;}
+.seances-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.seances-table th{padding:9px 12px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);background:var(--bg3);border-bottom:1px solid var(--bd);}
+.seances-table td{padding:9px 12px;border-bottom:1px solid var(--bg3);vertical-align:top;}
+.seances-table tr:last-child td{border-bottom:none;}
+.seances-table tbody tr:hover td{background:var(--bg3);cursor:pointer;}
+.statut-badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10px;font-weight:700;}
+.st-vide{background:#EEECE7;color:var(--t3);}
+.st-brouillon{background:#FFF3E0;color:#8B5500;}
+.st-rendu{background:#E3F0E6;color:var(--ok);}
+/* DETAIL PANEL */
+.detail-bg{display:none;position:fixed;inset:0;background:rgba(20,25,35,.55);z-index:500;align-items:center;justify-content:center;padding:24px;}
+.detail-bg.open{display:flex;}
+.detail-box{background:#fff;border-radius:14px;width:100%;max-width:820px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;}
+.detail-head{padding:18px 22px;border-bottom:1px solid var(--bd);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.detail-head h3{font-size:19px;color:var(--navy);}
+.detail-head p{font-size:12px;color:var(--t3);margin-top:2px;}
+.detail-body{padding:20px 22px;overflow-y:auto;flex:1;}
+.detail-livrable{background:var(--gold-light);border:1px solid var(--gold);border-radius:8px;padding:10px 14px;font-size:12.5px;margin-bottom:14px;}
+.detail-criteres{font-size:12px;color:var(--t2);margin-bottom:16px;padding-left:1.1em;}
+.detail-criteres li{margin-bottom:3px;}
+.detail-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);margin-bottom:6px;}
+.detail-textarea{width:100%;min-height:220px;border:1px solid var(--bd);border-radius:8px;padding:12px 14px;font-family:inherit;font-size:14px;line-height:1.5;margin-bottom:16px;}
+.detail-note{width:100%;min-height:80px;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;margin-bottom:6px;}
+.detail-foot{padding:14px 22px;border-top:1px solid var(--bd);display:flex;gap:10px;justify-content:space-between;align-items:center;}
+.detail-status{font-size:12px;color:var(--t3);}
+.detail-actions{display:flex;gap:8px;}
+.btn-ghost{background:transparent;border:1px solid var(--bd);color:var(--t2);}
+.btn-ghost:hover{background:var(--bg3);}
+/* PROJECTION */
+#projection-screen{display:none;position:fixed;inset:0;background:var(--navy-dark);color:#fff;z-index:900;flex-direction:column;padding:48px 64px;overflow-y:auto;}
+#projection-screen.open{display:flex;}
+.proj-meta{font-size:16px;color:var(--gold);margin-bottom:18px;text-transform:uppercase;letter-spacing:.05em;}
+.proj-text{font-size:28px;line-height:1.6;white-space:pre-wrap;max-width:1000px;}
+.proj-close{position:fixed;top:24px;right:32px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;}
+/* NEW CLASS MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:600;align-items:center;justify-content:center;padding:24px;}
+.modal-bg.open{display:flex;}
+.modal-box{background:#fff;border-radius:12px;padding:28px;width:100%;max-width:380px;}
+.modal-title{font-size:18px;color:var(--navy);margin-bottom:16px;}
+.modal-actions{display:flex;gap:10px;margin-top:16px;}
+</style>
+</head>
+<body>
+
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-top"></div>
+    <div class="auth-logo">Écrire Com'il faut</div>
+    <div class="auth-sub">Espace enseignant</div>
+    <div class="auth-tabs">
+      <button class="auth-tab on" id="tab-btn-login" onclick="switchTab('login')" type="button">Connexion</button>
+      <button class="auth-tab" id="tab-btn-register" onclick="switchTab('register')" type="button">Créer un compte</button>
+    </div>
+    <div id="tab-login">
+      <div class="form-group"><label class="form-label">Email</label>
+        <input class="form-input" type="email" id="login-email" placeholder="prenom.nom@etab.fr"></div>
+      <div class="form-group"><label class="form-label">Mot de passe</label>
+        <input class="form-input" type="password" id="login-pwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')signIn()"></div>
+      <button class="btn-primary" onclick="signIn()">Connexion</button>
+      <div class="auth-error" id="login-error"></div>
+    </div>
+    <div id="tab-register" style="display:none">
+      <div class="form-group"><label class="form-label">Prénom et nom</label>
+        <input class="form-input" type="text" id="reg-name" placeholder="Marie Dupont"></div>
+      <div class="form-group"><label class="form-label">Email</label>
+        <input class="form-input" type="email" id="reg-email" placeholder="prenom.nom@etab.fr"></div>
+      <div class="form-group"><label class="form-label">Mot de passe (8 car. min.)</label>
+        <input class="form-input" type="password" id="reg-pwd" placeholder="••••••••"></div>
+      <button class="btn-primary" onclick="signUp()">Créer mon compte</button>
+      <div class="auth-error" id="reg-error"></div>
+    </div>
+    <p class="auth-note">Même compte que sur les autres tableaux de bord (ex. 300profs) : si vous en avez déjà un, connectez-vous directement avec les mêmes identifiants.</p>
+  </div>
+</div>
+
+<div id="app-screen">
+  <header class="app-header">
+    <div class="app-logo">Écrire <span>Com'il faut</span></div>
+    <div style="font-size:12px;color:var(--t3);">Espace enseignant</div>
+    <div class="app-teacher" id="teacher-name"></div>
+    <button class="btn-sm" onclick="signOut()">Déconnexion</button>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-label">Mes classes</div>
+      <div id="classes-list"></div>
+      <button class="btn-new-class" onclick="openNewClass()">+ Nouvelle classe</button>
+    </aside>
+    <main class="main" id="main-area">
+      <div class="welcome-state">
+        <div style="font-size:40px;opacity:.4;">✍️</div>
+        <div style="font-size:18px;color:var(--t2);">Sélectionnez une classe pour voir les productions</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-new-class">
+  <div class="modal-box">
+    <div class="modal-title">Nouvelle classe</div>
+    <div class="form-group"><label class="form-label">Nom</label>
+      <input class="form-input" id="new-class-name" placeholder="BTS Com 2A"></div>
+    <div class="form-group"><label class="form-label">Code (donné aux élèves)</label>
+      <input class="form-input" id="new-class-code" placeholder="BTSCOM2A" style="text-transform:uppercase"></div>
+    <div class="auth-error" id="class-error"></div>
+    <div class="modal-actions">
+      <button class="btn-primary btn-ghost" style="flex:1;" onclick="closeNewClass()">Annuler</button>
+      <button class="btn-primary" style="flex:2;" onclick="createClass()">Créer</button>
+    </div>
+  </div>
+</div>
+
+<div class="detail-bg" id="detail-bg">
+  <div class="detail-box">
+    <div class="detail-head">
+      <div>
+        <h3 id="detail-title"></h3>
+        <p id="detail-sub"></p>
+      </div>
+      <button class="btn-sm" onclick="closeDetail()">Fermer ✕</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-livrable" id="detail-livrable"></div>
+      <ul class="detail-criteres" id="detail-criteres"></ul>
+      <div class="detail-label">Production de l'élève (modifiable)</div>
+      <textarea class="detail-textarea" id="detail-texte"></textarea>
+      <div class="detail-label">Note / annotation pour l'élève</div>
+      <textarea class="detail-note" id="detail-note-prof" placeholder="Vos remarques…"></textarea>
+    </div>
+    <div class="detail-foot">
+      <span class="detail-status" id="detail-status"></span>
+      <div class="detail-actions">
+        <button class="btn-sm" onclick="openProjection()">Projeter</button>
+        <button class="btn-sm btn-primary" style="width:auto;margin:0;" onclick="saveDetail()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="projection-screen">
+  <button class="proj-close" onclick="closeProjection()">Fermer ✕</button>
+  <div class="proj-meta" id="proj-meta"></div>
+  <div class="proj-text" id="proj-text"></div>
+</div>
+
+<script>
+const SB_URL = 'https://ermsdwfjoawbmdhrjcjq.supabase.co';
+const SB_KEY = 'sb_publishable_fSbUoc1Sxo-gdHvTgw9CxQ_ZYq2V-Uj';
+let sb = null;
+try {
+  if (window.supabase && window.supabase.createClient) {
+    sb = window.supabase.createClient(SB_URL, SB_KEY);
+  }
+} catch (e) { sb = null; }
+
+const SEANCES = [{"n":1,"titre":"« L'inbox de la mort » — l'email professionnel dans tous ses états","type":"Email (webmail / mobile)","livrable":"4 emails, prêts à être envoyés tels quels.","criteres":[{"texte":"Clarté : le destinataire comprend immédiatement ce qu'on attend de lui.","poids":30},{"texte":"Adaptation : le ton correspond à la relation (client / fournisseur / collègue).","poids":25},{"texte":"Efficacité : l'email obtient l'action visée sans email de relance.","poids":25},{"texte":"Tonalité juste : ferme sans être sec, chaleureux sans être flou.","poids":20}]},{"n":2,"titre":"« Vite mais pas n'importe comment » — le message pro sur outil collaboratif","type":"Messagerie instantanée (Teams / Slack)","livrable":"5 messages courts, formatés comme dans un vrai fil de discussion.","criteres":[{"texte":"Clarté malgré la brièveté : l'essentiel passe en une lecture.","poids":30},{"texte":"Aucune ambiguïté sur l'action attendue (qui, quoi, quand).","poids":25},{"texte":"Ton adapté à l'urgence, sans être sec ni familier.","poids":25},{"texte":"Le message reste exploitable relu à froid trois jours plus tard.","poids":20}]},{"n":3,"titre":"« 80 mots pour convaincre » — la fiche produit e-commerce","type":"Fiche produit (site marchand)","livrable":"4 textes : fiche courte, description longue, liste de mots-clés, réponse à l'objection.","criteres":[{"texte":"Le produit donne envie dès la première lecture.","poids":30},{"texte":"Les mots-clés sont invisibles à la lecture, jamais plaqués.","poids":25},{"texte":"L'objection est vraiment désamorcée, pas seulement évitée.","poids":25},{"texte":"Le ton correspond à une marque éco-responsable, sans être austère.","poids":20}]},{"n":4,"titre":"« Scroll-stoppeur » — la légende réseaux sociaux","type":"Post + légende (Instagram / LinkedIn)","livrable":"4 textes courts : légende Instagram, adaptation LinkedIn, légende témoignage, script de story.","criteres":[{"texte":"L'accroche fonctionne en une lecture rapide, sur mobile.","poids":30},{"texte":"Le ton est réellement adapté à la plateforme, pas un copier-coller.","poids":25},{"texte":"L'appel à l'action est actionnable immédiatement.","poids":25},{"texte":"Hashtags et emoji restent sobres et utiles.","poids":20}]},{"n":5,"titre":"« Le silence qui coûte cher » — l'email de relance","type":"Email formel","livrable":"4 emails formant la séquence complète de relance.","criteres":[{"texte":"La fermeté progresse logiquement d'un email à l'autre.","poids":30},{"texte":"Les faits précèdent toujours le ton.","poids":25},{"texte":"La relation reste réparable après la relance 3.","poids":25},{"texte":"L'email obtiendrait vraiment un paiement dans la réalité.","poids":20}]},{"n":6,"titre":"« Ordre et contre-ordre » — la note de service interne","type":"Note interne / affichage","livrable":"4 documents : note officielle, email manager, FAQ, contre-exemple.","criteres":[{"texte":"La décision est compréhensible sans ambiguïté.","poids":30},{"texte":"Le ton respecte les salariés sans être paternaliste.","poids":25},{"texte":"La FAQ répond vraiment aux questions qui fâchent.","poids":25},{"texte":"Un salarié lambda saurait quoi faire concrètement après lecture.","poids":20}]},{"n":7,"titre":"« Qui a dit quoi ? » — le compte-rendu de réunion","type":"Compte-rendu (document interne)","livrable":"4 documents issus de la même réunion : compte-rendu, résumé, liste d'actions, point de vigilance.","criteres":[{"texte":"Un absent comprend l'essentiel en trois lignes.","poids":30},{"texte":"Les décisions actées sont clairement distinguées du reste.","poids":25},{"texte":"Les actions sont attribuables et datées sans ambiguïté.","poids":25},{"texte":"Le compte-rendu reste neutre d'un bout à l'autre.","poids":20}]},{"n":8,"titre":"« Venez, il y aura des petits-fours » — l'invitation événementielle","type":"Email + carton d'invitation","livrable":"4 textes : email VIP, email grand public, texte du carton, message de relance.","criteres":[{"texte":"Les informations pratiques sont imparables dans les trois formats.","poids":30},{"texte":"Le ton VIP crée une vraie différence sans jamais mépriser l'autre cible.","poids":25},{"texte":"Le carton tient vraiment en 40 mots utiles.","poids":25},{"texte":"L'ensemble donne concrètement envie de venir.","poids":20}]},{"n":9,"titre":"« Le mail que personne ne veut écrire » — annoncer une mauvaise nouvelle","type":"Email sensible","livrable":"4 textes traitant la même mauvaise nouvelle sous des angles différents.","criteres":[{"texte":"La mauvaise nouvelle est dite clairement et rapidement.","poids":30},{"texte":"L'email propose une suite concrète, pas seulement des excuses.","poids":25},{"texte":"Le ton reste professionnel sous la pression.","poids":25},{"texte":"Un client lirait ceci sans se sentir méprisé.","poids":20}]},{"n":10,"titre":"« Le marathon des formats courts » — bilan d'étape","type":"Défi chronométré multi-formats","livrable":"5 formats courts sur une seule marque, produits dans l'heure.","criteres":[{"texte":"La marque reste reconnaissable d'un format à l'autre.","poids":30},{"texte":"Chaque format respecte les codes appris lors de sa séance dédiée.","poids":25},{"texte":"L'ensemble est complet malgré la contrainte de temps.","poids":25},{"texte":"Il y a une vraie cohérence stratégique, pas cinq textes séparés.","poids":20}]},{"n":11,"titre":"« Comprendre avant d'écrire » — le brief annonceur","type":"Brief (document de cadrage)","livrable":"3 documents : liste de questions, brief rédigé, script de reformulation orale.","criteres":[{"texte":"Le brief permettrait à un tiers de travailler sans revoir le client.","poids":30},{"texte":"Les questions posées sont vraiment utiles, pas seulement polies.","poids":25},{"texte":"Le flou initial a été réduit sans être trahi.","poids":25},{"texte":"Le document tient vraiment en une page.","poids":20}]},{"n":12,"titre":"« Traduire le client » — la note de cadrage","type":"Note de cadrage","livrable":"4 documents : note de cadrage, email d'accompagnement, alerte, sommaire.","criteres":[{"texte":"Le client se sentirait vraiment compris à la lecture.","poids":30},{"texte":"L'angle proposé apporte une valeur ajoutée réelle.","poids":25},{"texte":"L'alerte est dite avec tact et fermeté à la fois.","poids":25},{"texte":"Le document donnerait envie de dire « oui, avancez ».","poids":20}]},{"n":13,"titre":"« L'info qui mérite d'être lue » — le communiqué de presse","type":"Communiqué de presse","livrable":"4 éléments : classement des informations, titre + chapô, communiqué complet, titres alternatifs.","criteres":[{"texte":"L'angle choisi est le plus fort des cinq possibles.","poids":30},{"texte":"Le chapô résume vraiment tout, à lui seul.","poids":25},{"texte":"La structure respecte l'ordre d'importance décroissant.","poids":25},{"texte":"Le titre donnerait vraiment envie d'ouvrir le communiqué.","poids":20}]},{"n":14,"titre":"« Vendre une histoire à un journaliste blasé » — communiqué et dossier de presse","type":"Communiqué + dossier de presse","livrable":"4 documents formant un dossier de presse complet, prêt à être envoyé.","criteres":[{"texte":"L'angle est identifiable en une phrase, différent de ce qu'un concurrent dirait.","poids":30},{"texte":"La pyramide inversée est respectée (l'essentiel dans le premier paragraphe).","poids":25},{"texte":"La citation sonne comme une vraie prise de parole, pas un slogan déguisé.","poids":25},{"texte":"L'ensemble donnerait envie à un vrai journaliste, blasé, d'en parler.","poids":20}]},{"n":15,"titre":"« La newsletter qu'on n'archive pas direct » — newsletter externe","type":"Emailing / newsletter client","livrable":"4 éléments d'une même newsletter : objet, édito, deux blocs de contenu, bouton d'action.","criteres":[{"texte":"L'objet donne vraiment envie d'ouvrir.","poids":30},{"texte":"Un lecteur pressé saisit l'essentiel en dix secondes de scroll.","poids":25},{"texte":"Le call-to-action est unique et clair.","poids":25},{"texte":"Le ton fidélise plutôt qu'il ne lasse.","poids":20}]},{"n":16,"titre":"« Parler à ceux qui savent déjà tout » — newsletter interne","type":"Newsletter interne","livrable":"4 rubriques d'un même numéro de newsletter interne.","criteres":[{"texte":"Le numéro dit la vérité sans semer la panique.","poids":30},{"texte":"Les questions sensibles sont vraiment traitées, pas contournées.","poids":25},{"texte":"Le ton reste humain, jamais mécanique.","poids":25},{"texte":"Un collaborateur inquiet se sentirait mieux informé après lecture.","poids":20}]},{"n":17,"titre":"« Vendre un espace, pas juste un prix » — l'argumentaire commercial média","type":"Argumentaire (document + script d'appel)","livrable":"4 documents formant la séquence de vente complète.","criteres":[{"texte":"Le bénéfice est clair avant que le prix ne soit énoncé.","poids":30},{"texte":"L'objection est vraiment désamorcée, pas seulement évitée.","poids":25},{"texte":"Le script d'appel tiendrait vraiment en 30 secondes à l'oral.","poids":25},{"texte":"L'ensemble respecte les obligations de prudence publicitaire.","poids":20}]},{"n":18,"titre":"« Le bon canal, au bon moment » — la recommandation média","type":"Recommandation (document + tableau)","livrable":"4 documents : tableau comparatif, recommandation, canaux écartés, plan B.","criteres":[{"texte":"La recommandation tranche clairement, sans laisser le client décider seul.","poids":30},{"texte":"Les canaux écartés sont justifiés, pas seulement mentionnés.","poids":25},{"texte":"Le plan B est réaliste et immédiatement applicable.","poids":25},{"texte":"Le client comprendrait pourquoi cet arbitrage précis, et pas un autre.","poids":20}]},{"n":19,"titre":"« Écrire pour une bouche, pas pour un œil » — le script audio/vidéo","type":"Script vidéo ou podcast (30–60 s)","livrable":"4 versions du même contenu : script complet, accroche, version audio, sous-titres.","criteres":[{"texte":"Le texte sonne naturel une fois dit à voix haute.","poids":30},{"texte":"L'accroche capte vraiment en trois secondes.","poids":25},{"texte":"Le message passe aussi bien sans le son, à la lecture des sous-titres.","poids":25},{"texte":"La durée annoncée est réellement tenable à l'oral.","poids":20}]},{"n":20,"titre":"« Le pitch éclair » — bilan d'étape","type":"Défi oral + écrit","livrable":"1 script de pitch oral, présenté en conditions réelles devant la classe.","criteres":[{"texte":"Le pitch tient vraiment en trois minutes.","poids":30},{"texte":"La structure guide l'auditeur sans jamais le perdre.","poids":25},{"texte":"Les réponses aux objections sont convaincantes.","poids":25},{"texte":"La phrase finale reste vraiment en tête après coup.","poids":20}]},{"n":21,"titre":"« Écrire juste, pas juste écrire » — écriture inclusive et responsable","type":"Retravail de productions antérieures","livrable":"1 texte réécrit, accompagné du diagnostic et de la note de justification.","criteres":[{"texte":"Les formulations à risque sont vraiment corrigées, pas seulement maquillées.","poids":30},{"texte":"Le message garde sa force après réécriture.","poids":25},{"texte":"La note de justification est claire et honnête.","poids":25},{"texte":"La charte est appliquée avec discernement, pas mécaniquement.","poids":20}]},{"n":22,"titre":"« Le client n'a pas tort d'être énervé (ou si ?) » — répondre à un avis négatif","type":"Réponse publique (avis en ligne)","livrable":"4 réponses : avis grincheux, avis grave, avis positif, note interne.","criteres":[{"texte":"La réponse au cas grave protège l'image sans nier le problème.","poids":30},{"texte":"Le ton reste calme et professionnel face à l'injustice apparente.","poids":25},{"texte":"Les réponses sont vraiment personnalisées, pas interchangeables.","poids":25},{"texte":"Un client qui lit l'ensemble ferait confiance à l'établissement.","poids":20}]},{"n":23,"titre":"« Faire vibrer sans en faire trop » — le discours de prise de parole","type":"Discours (écrit pour l'oral)","livrable":"1 discours complet, avec accroche, passage vérité et chute identifiables.","criteres":[{"texte":"L'accroche évite les clichés du genre.","poids":30},{"texte":"La vérité est dite sans plomber l'ambiance de la salle.","poids":25},{"texte":"La chute serait vraiment citée le lendemain.","poids":25},{"texte":"Le texte sonne naturel une fois dit à voix haute.","poids":20}]},{"n":24,"titre":"« Dire non sans claquer la porte » — la réponse à réclamation formelle","type":"Courrier / email formel","livrable":"4 documents formant la réponse complète à la réclamation.","criteres":[{"texte":"La réponse reconnaît les faits sans exposer inutilement l'agence.","poids":30},{"texte":"La solution proposée est vraiment concrète.","poids":25},{"texte":"La limite posée est claire sans être agressive.","poids":25},{"texte":"Le client aurait encore envie de rester client après lecture.","poids":20}]},{"n":25,"titre":"« 45 minutes, top chrono » — communication de crise multi-supports","type":"Note interne + post + réponse + brouillon de CP","livrable":"4 écrits produits dans l'ordre, en 45 minutes chronométrées.","criteres":[{"texte":"La chronologie des quatre messages est cohérente et sans contradiction.","poids":30},{"texte":"Le ton reste responsable sans jamais sombrer dans la panique ou l'arrogance.","poids":25},{"texte":"Aucune promesse intenable n'a été faite pour calmer le jeu à court terme.","poids":25},{"texte":"Un lecteur extérieur, non briefé, comprendrait la situation en lisant les quatre écrits.","poids":20}]},{"n":26,"titre":"« Écrire pour Google sans écrire comme un robot » — la réécriture SEO","type":"Contenu web optimisé","livrable":"4 éléments : mots-clés identifiés, titre/méta, premier paragraphe, intertitre.","criteres":[{"texte":"Le titre et la méta-description respectent les limites de caractères.","poids":30},{"texte":"Les mots-clés sont invisibles à la lecture naturelle.","poids":25},{"texte":"Un humain aurait encore envie de lire la page jusqu'au bout.","poids":25},{"texte":"La page répond vraiment à l'intention de recherche visée.","poids":20}]},{"n":27,"titre":"« Le même produit, deux mondes » — l'argumentaire multi-cible","type":"Argumentaire décliné en deux versions","livrable":"4 documents : deux fiches persona, deux argumentaires.","criteres":[{"texte":"Les deux versions semblent vraiment écrites pour des personnes différentes.","poids":30},{"texte":"Le produit reste rigoureusement le même dans les deux versions.","poids":25},{"texte":"Chaque bénéfice principal est pertinent pour son persona.","poids":25},{"texte":"Aucune des deux versions ne ment par omission.","poids":20}]},{"n":28,"titre":"« Convaincre sans rien vendre » — le dossier de sponsoring","type":"Dossier de partenariat","livrable":"4 documents formant le dossier de sponsoring complet.","criteres":[{"texte":"Le dossier parle d'abord des bénéfices pour le partenaire.","poids":30},{"texte":"Les contreparties sont réalistes et chiffrées.","poids":25},{"texte":"La lettre semble écrite pour ce partenaire précis, pas générique.","poids":25},{"texte":"Le dossier donnerait vraiment envie de sortir le chéquier.","poids":20}]},{"n":29,"titre":"« Se raconter sans mentir » — le portfolio professionnel","type":"Portfolio numérique (texte de présentation)","livrable":"1 portfolio texte : introduction, 3 présentations de production, conclusion.","criteres":[{"texte":"Le fil rouge est vraiment vérifiable dans les trois productions choisies.","poids":30},{"texte":"L'auto-critique est honnête et constructive.","poids":25},{"texte":"L'introduction donne envie de découvrir la suite.","poids":25},{"texte":"La conclusion sonne sincère plutôt que formatée.","poids":20}]},{"n":30,"titre":"GRAND DÉFI FINAL — « Le hackathon rédactionnel »","type":"Cas intégrateur multi-écrits / multi-supports","livrable":"5 livrables complémentaires formant une campagne cohérente.","criteres":[{"texte":"Les cinq livrables racontent vraiment la même campagne.","poids":30},{"texte":"L'angle et le ton restent cohérents d'un format à l'autre.","poids":25},{"texte":"Chaque livrable respecte les codes appris dans l'année sur son format.","poids":25},{"texte":"La restitution donnerait envie à un vrai client de valider la campagne.","poids":20}]}];
+const SEANCES_BY_N = {};
+SEANCES.forEach(function(s){ SEANCES_BY_N[s.n] = s; });
+
+let currentTeacher = null, classes = [], currentClass = null;
+let classStudents = [], classResponses = [], currentStudent = null, currentDetail = null;
+
+function switchTab(tab){
+  document.getElementById('tab-btn-login').classList.toggle('on', tab==='login');
+  document.getElementById('tab-btn-register').classList.toggle('on', tab==='register');
+  document.getElementById('tab-login').style.display = tab==='login' ? 'block' : 'none';
+  document.getElementById('tab-register').style.display = tab==='register' ? 'block' : 'none';
+}
+
+async function signIn(){
+  const email = document.getElementById('login-email').value.trim();
+  const pwd = document.getElementById('login-pwd').value;
+  const err = document.getElementById('login-error');
+  err.textContent = '';
+  if (!sb){ err.textContent = 'Connexion indisponible pour le moment. Réessayez plus tard.'; return; }
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pwd });
+  if (error){ err.textContent = 'Identifiants incorrects.'; return; }
+  await onAuthed(data.user);
+}
+async function signUp(){
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pwd = document.getElementById('reg-pwd').value;
+  const err = document.getElementById('reg-error');
+  err.textContent = '';
+  if (!sb){ err.textContent = 'Connexion indisponible pour le moment. Réessayez plus tard.'; return; }
+  if (pwd.length < 8){ err.textContent = 'Mot de passe trop court (8 car. min.).'; return; }
+  const { data, error } = await sb.auth.signUp({ email, password: pwd, options: { data: { name: name } } });
+  if (error){ err.textContent = error.message; return; }
+  if (data.user) await onAuthed(data.user);
+  else err.textContent = 'Compte créé — vérifiez vos emails si une confirmation est requise.';
+}
+async function signOut(){
+  await sb.auth.signOut();
+  document.getElementById('app-screen').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+}
+async function onAuthed(user){
+  currentTeacher = user;
+  document.getElementById('teacher-name').textContent = (user.user_metadata && user.user_metadata.name) || user.email;
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app-screen').style.display = 'flex';
+  await loadClasses();
+}
+
+async function loadClasses(){
+  const { data } = await sb.from('classes').select('*').eq('teacher_id', currentTeacher.id).order('created_at');
+  classes = data || [];
+  renderClassList();
+}
+function renderClassList(){
+  const el = document.getElementById('classes-list');
+  if (!classes.length){ el.innerHTML = '<div style="font-size:12px;color:var(--t3);padding:8px 12px;">Aucune classe — créez-en une, ou réutilisez celle d\'un autre outil (même code).</div>'; return; }
+  el.innerHTML = classes.map(function(c){
+    return '<div class="class-item ' + (currentClass && currentClass.id===c.id ? 'on' : '') + '" onclick="selectClass(\'' + c.id + '\')">' +
+      '<div class="class-item-name">' + c.name + '</div>' +
+      '<div class="class-item-code">Code : ' + c.code + '</div></div>';
+  }).join('');
+}
+function openNewClass(){ document.getElementById('modal-new-class').classList.add('open'); }
+function closeNewClass(){ document.getElementById('modal-new-class').classList.remove('open'); }
+async function createClass(){
+  const name = document.getElementById('new-class-name').value.trim();
+  const code = document.getElementById('new-class-code').value.trim().toUpperCase();
+  const err = document.getElementById('class-error');
+  err.textContent = '';
+  if (!name || code.length < 2){ err.textContent = 'Nom et code requis.'; return; }
+  const { data, error } = await sb.from('classes').insert({ teacher_id: currentTeacher.id, name: name, code: code }).select().single();
+  if (error){ err.textContent = (error.message||'').indexOf('unique') > -1 ? 'Ce code existe déjà.' : 'Erreur de création.'; return; }
+  classes.push(data);
+  document.getElementById('new-class-name').value = '';
+  document.getElementById('new-class-code').value = '';
+  closeNewClass();
+  renderClassList();
+  selectClass(data.id);
+}
+
+async function selectClass(classId){
+  currentClass = classes.find(function(c){ return c.id === classId; });
+  currentStudent = null;
+  renderClassList();
+  document.getElementById('main-area').innerHTML = '<div style="padding:20px;color:var(--t3);">Chargement…</div>';
+  const { data: students } = await sb.from('students').select('*').eq('class_id', classId).order('created_at');
+  classStudents = students || [];
+  const ids = classStudents.map(function(s){ return s.id; });
+  classResponses = ids.length ? (await sb.from('ecriture_reponses').select('*').in('student_id', ids)).data || [] : [];
+  renderClassView();
+}
+
+function responsesFor(studentId){
+  return classResponses.filter(function(r){ return r.student_id === studentId; });
+}
+
+function renderClassView(){
+  const nbStudents = classStudents.length;
+  const nbRendus = classResponses.filter(function(r){ return r.statut === 'rendu'; }).length;
+  const nbBrouillons = classResponses.filter(function(r){ return r.statut === 'brouillon'; }).length;
+  const total = nbStudents * SEANCES.length;
+  let html = '';
+  html += '<div class="class-header"><h2 class="class-title">' + currentClass.name + '</h2><span class="class-code-badge">Code : ' + currentClass.code + '</span></div>';
+  html += '<div class="stats-row">';
+  html += '<div class="stat-card"><div class="stat-n">' + nbStudents + '</div><div class="stat-l">Élèves</div></div>';
+  html += '<div class="stat-card"><div class="stat-n">' + nbRendus + '</div><div class="stat-l">Rendus</div></div>';
+  html += '<div class="stat-card"><div class="stat-n">' + nbBrouillons + '</div><div class="stat-l">Brouillons</div></div>';
+  html += '<div class="stat-card"><div class="stat-n">' + (total ? Math.round(100*(nbRendus+nbBrouillons)/total) : 0) + '%</div><div class="stat-l">Séances entamées</div></div>';
+  html += '</div>';
+  html += '<div class="section-title">Élèves</div>';
+  html += '<div class="students-table-wrap"><table class="students-table"><thead><tr><th>Pseudo</th><th>Rendus</th><th>Brouillons</th><th>Progression</th></tr></thead><tbody>';
+  if (!classStudents.length){
+    html += '<tr><td colspan="4" style="color:var(--t3);">Aucun élève ne s\'est encore identifié avec ce code.</td></tr>';
+  }
+  classStudents.forEach(function(s){
+    const rs = responsesFor(s.id);
+    const nR = rs.filter(function(r){ return r.statut==='rendu'; }).length;
+    const nB = rs.filter(function(r){ return r.statut==='brouillon'; }).length;
+    const pct = Math.round(100 * (nR+nB) / SEANCES.length);
+    html += '<tr onclick="openStudent(\'' + s.id + '\')">' +
+      '<td>' + s.pseudo + '</td>' +
+      '<td>' + nR + ' / ' + SEANCES.length + '</td>' +
+      '<td>' + nB + '</td>' +
+      '<td><div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div></td></tr>';
+  });
+  html += '</tbody></table></div>';
+  document.getElementById('main-area').innerHTML = html;
+}
+
+function openStudent(studentId){
+  currentStudent = classStudents.find(function(s){ return s.id === studentId; });
+  renderStudentView();
+}
+function backToClass(){ currentStudent = null; renderClassView(); }
+
+function renderStudentView(){
+  const rs = responsesFor(currentStudent.id);
+  const byN = {};
+  rs.forEach(function(r){ byN[r.seance_id] = r; });
+  let html = '<button class="btn-back" onclick="backToClass()">← Retour à la classe</button>';
+  html += '<div class="class-header"><h2 class="class-title">' + currentStudent.pseudo + '</h2></div>';
+  html += '<div class="seances-table-wrap"><table class="seances-table"><thead><tr><th>N°</th><th>Séance</th><th>Statut</th><th>Alertes</th><th>Dernière modif.</th></tr></thead><tbody>';
+  SEANCES.forEach(function(sm){
+    const r = byN[sm.n];
+    const statut = r ? r.statut : null;
+    const badge = statut === 'rendu' ? '<span class="statut-badge st-rendu">Rendu</span>'
+      : statut === 'brouillon' ? '<span class="statut-badge st-brouillon">Brouillon</span>'
+      : '<span class="statut-badge st-vide">—</span>';
+    const nb = r && typeof r.nb_erreurs === 'number' ? r.nb_erreurs : '—';
+    const maj = r && r.updated_at ? new Date(r.updated_at).toLocaleString('fr-FR', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '—';
+    html += '<tr onclick="openDetail(' + sm.n + ')"><td>' + sm.n + '</td><td>' + sm.titre + '</td><td>' + badge + '</td><td>' + nb + '</td><td>' + maj + '</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  document.getElementById('main-area').innerHTML = html;
+}
+
+function openDetail(seanceId){
+  const sm = SEANCES_BY_N[seanceId];
+  const r = responsesFor(currentStudent.id).find(function(x){ return x.seance_id === seanceId; }) || null;
+  currentDetail = { seanceId: seanceId, existing: r };
+  document.getElementById('detail-title').textContent = 'Séance ' + seanceId + ' — ' + sm.titre;
+  document.getElementById('detail-sub').textContent = currentStudent.pseudo;
+  document.getElementById('detail-livrable').innerHTML = '<strong>Livrable attendu :</strong> ' + sm.livrable;
+  document.getElementById('detail-criteres').innerHTML = (sm.criteres||[]).map(function(c){ return '<li>' + c.poids + ' % — ' + c.texte + '</li>'; }).join('');
+  document.getElementById('detail-texte').value = r ? (r.texte||'') : '';
+  document.getElementById('detail-note-prof').value = r ? (r.note_prof||'') : '';
+  document.getElementById('detail-status').textContent = r ? ('Statut : ' + r.statut + (r.nb_erreurs != null ? ' — ' + r.nb_erreurs + ' alertes orthographe/grammaire' : '')) : 'Aucune production pour l\'instant.';
+  document.getElementById('detail-bg').classList.add('open');
+}
+function closeDetail(){ document.getElementById('detail-bg').classList.remove('open'); }
+
+async function saveDetail(){
+  const texte = document.getElementById('detail-texte').value;
+  const note = document.getElementById('detail-note-prof').value;
+  const payload = {
+    student_id: currentStudent.id,
+    seance_id: currentDetail.seanceId,
+    texte: texte,
+    note_prof: note,
+    statut: (currentDetail.existing && currentDetail.existing.statut) || 'brouillon',
+    updated_at: new Date().toISOString()
+  };
+  const { error } = await sb.from('ecriture_reponses').upsert(payload, { onConflict: 'student_id,seance_id' });
+  if (error){ document.getElementById('detail-status').textContent = 'Erreur d\'enregistrement.'; return; }
+  document.getElementById('detail-status').textContent = 'Enregistré.';
+  await selectClass(currentClass.id);
+  currentStudent = classStudents.find(function(s){ return s.id === currentStudent.id; });
+}
+
+function openProjection(){
+  const sm = SEANCES_BY_N[currentDetail.seanceId];
+  document.getElementById('proj-meta').textContent = currentStudent.pseudo + ' — Séance ' + currentDetail.seanceId + ' — ' + sm.titre;
+  document.getElementById('proj-text').textContent = document.getElementById('detail-texte').value || '(vide)';
+  document.getElementById('projection-screen').classList.add('open');
+}
+function closeProjection(){ document.getElementById('projection-screen').classList.remove('open'); }
+
+(async function init(){
+  if (!sb){
+    const err = document.getElementById('login-error');
+    if (err) err.textContent = 'Connexion indisponible pour le moment. Réessayez plus tard.';
+    return;
+  }
+  const { data } = await sb.auth.getSession();
+  if (data && data.session){ await onAuthed(data.session.user); }
+})();
+</script>
+</body>
+</html>
