@@ -126,6 +126,25 @@
   .st-legend span{display:flex; align-items:center; gap:7px;}
   .st-dot{width:9px;height:9px; display:inline-block;}
 
+  /* ---------- Préalable : caisse à outils ---------- */
+  .prerequis{
+    margin-top:20px;
+    border:1px solid var(--line-strong);
+    background:var(--paper-raised);
+    padding:20px 22px 22px;
+  }
+  .prerequis .eyebrow{margin-bottom:10px;}
+  .prerequis p{margin:0 0 14px; color:var(--ink-soft); max-width:66ch; font-size:0.95rem;}
+  .prerequis p:last-of-type{margin-bottom:16px;}
+  .toolbox-links{display:flex; flex-wrap:wrap; gap:10px;}
+  .toolbox-links a{
+    font-family:"IBM Plex Mono"; font-size:12.5px; letter-spacing:0.02em;
+    padding:8px 14px; border:1px solid var(--line-strong); background:var(--paper);
+    text-decoration:none; color:var(--ink); display:inline-flex; align-items:center; gap:8px;
+  }
+  .toolbox-links a .sw{width:8px;height:8px; border-radius:50%; display:inline-block;}
+  .toolbox-links a:hover{border-color:var(--ink); background:var(--paper-raised);}
+
   /* ---------- Filter / nav bar ---------- */
   .toolbar{
     position:sticky; top:0; z-index:20;
@@ -301,6 +320,17 @@
         <span><span class="st-dot" style="background:var(--accent-ps)"></span>Traversée &mdash; la même manip, 2 ou 3 logiciels</span>
         <span><span class="st-dot" style="background:var(--accent-ai)"></span>Éclairage &mdash; le propre d'un seul logiciel</span>
         <span><span class="st-dot" style="background:var(--accent-id)"></span>Mise en pratique &mdash; les 6 exercices de la séance, en classe ou en autonomie</span>
+      </div>
+    </div>
+
+    <div class="prerequis">
+      <div class="eyebrow">Préalable &mdash; avant la séance 1, hors progression</div>
+      <p><strong>Avant de commencer, une caisse à outils par logiciel.</strong> Elle recense uniquement les outils, panneaux et commandes qui reviennent dans les 20 séances, avec pour chacun une explication courte et une micro-tâche de moins de 5&nbsp;minutes pour comprendre à quoi il sert &mdash; histoire de ne plus perdre de temps à le chercher en séance.</p>
+      <p>Rien ici n'est noté ni obligatoire, et ce n'est pas une étape du programme&nbsp;: on y pioche selon ses besoins, avant ou en marge des séances.</p>
+      <div class="toolbox-links">
+        <a href="outils-photoshop.html"><span class="sw" style="background:var(--accent-ps)"></span>Boîte à outils Photoshop</a>
+        <a href="outils-illustrator.html"><span class="sw" style="background:var(--accent-ai)"></span>Boîte à outils Illustrator</a>
+        <a href="outils-indesign.html"><span class="sw" style="background:var(--accent-id)"></span>Boîte à outils InDesign</a>
       </div>
     </div>
   </div>

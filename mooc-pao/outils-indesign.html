@@ -1,0 +1,403 @@
+<title>Caisse à outils &mdash; InDesign &middot; MOOC PAO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+
+:root{
+  --paper:#F6F1E7;
+  --paper-raised:#FFFFFE;
+  --ink:#221D17;
+  --ink-soft:#6E6252;
+  --ink-faint:#948875;
+  --line:#DED0B8;
+  --line-strong:#C7B892;
+  --accent-ps:#1C6E96;
+  --accent-ai:#B85E14;
+  --accent-id:#9C2450;
+  --accent-ps-soft:#DCEAF1;
+  --accent-ai-soft:#F2E2CE;
+  --accent-id-soft:#EFD8E1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#161310; --paper-raised:#211C16; --ink:#ECE3D2; --ink-soft:#AB9E89; --ink-faint:#7C7261;
+    --line:#3B3427; --line-strong:#4F4632;
+    --accent-ps:#6FC1EC; --accent-ai:#F0A24E; --accent-id:#EC7EA2;
+    --accent-ps-soft:#1C313B; --accent-ai-soft:#3A2C18; --accent-id-soft:#3A1F2B;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#161310; --paper-raised:#211C16; --ink:#ECE3D2; --ink-soft:#AB9E89; --ink-faint:#7C7261;
+  --line:#3B3427; --line-strong:#4F4632;
+  --accent-ps:#6FC1EC; --accent-ai:#F0A24E; --accent-id:#EC7EA2;
+  --accent-ps-soft:#1C313B; --accent-ai-soft:#3A2C18; --accent-id-soft:#3A1F2B;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}}
+a{color:var(--ink); text-decoration-color:var(--line-strong); text-underline-offset:2px;}
+a:hover{color:var(--tool-accent, var(--ink)); text-decoration-color:var(--tool-accent, var(--ink));}
+a:focus-visible, button:focus-visible{outline:2px solid var(--tool-accent, var(--ink)); outline-offset:2px;}
+.mono{font-family:"IBM Plex Mono", ui-monospace, monospace;}
+h1,h2,h3{font-family:"Fraunces", Georgia, serif; text-wrap:balance; margin:0; font-weight:600;}
+.wrap{max-width:820px; margin:0 auto; padding:0 24px;}
+header.top{border-bottom:1px solid var(--line); padding:44px 0 32px;}
+.eyebrow{font-family:"IBM Plex Mono", monospace; font-size:12.5px; letter-spacing:0.09em; text-transform:uppercase; color:var(--ink-faint); display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.eyebrow .tick{width:22px; height:1px; background:var(--line-strong); display:inline-block;}
+h1.title{font-size:clamp(1.9rem, 4vw, 2.6rem); line-height:1.08; letter-spacing:-0.01em;}
+h1.title em{font-style:italic; font-weight:500; color:var(--tool-accent);}
+.lede{max-width:64ch; margin-top:18px; font-size:1.02rem; color:var(--ink-soft);}
+.lede p{margin:0 0 12px;}
+.lede p:last-child{margin-bottom:0;}
+.lede strong{color:var(--ink); font-weight:600;}
+nav.crumbs{margin-top:24px; display:flex; flex-wrap:wrap; gap:8px 18px; font-family:"IBM Plex Mono"; font-size:12.5px;}
+nav.crumbs a{color:var(--ink-soft); text-decoration:underline; text-decoration-color:var(--line-strong);}
+nav.crumbs a:hover{color:var(--tool-accent);}
+nav.crumbs .sep{color:var(--ink-faint);}
+nav.crumbs .current{color:var(--tool-accent); font-weight:600;}
+main.tools{padding:40px 0 60px;}
+.tool-count{font-family:"IBM Plex Mono"; font-size:12.5px; color:var(--ink-faint); margin-bottom:26px;}
+.tool-list{display:flex; flex-direction:column; gap:16px;}
+.tool-card{border:1px solid var(--line); border-left:4px solid var(--tool-accent); background:var(--paper-raised); padding:20px 22px 22px;}
+.tool-head{display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:10px;}
+.tool-name{font-family:"Fraunces"; font-weight:600; font-size:1.1rem;}
+.tool-sessions{font-family:"IBM Plex Mono"; font-size:11px; color:var(--ink-faint); white-space:nowrap;}
+.tool-desc{margin:0 0 14px; color:var(--ink-soft); font-size:0.96rem;}
+.tool-micro{border:1px solid var(--line-strong); border-left:3px solid var(--tool-accent); background:var(--tool-soft); padding:12px 14px; margin:0 0 12px;}
+.tool-micro .mm-label{display:block; font-family:"IBM Plex Mono"; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:5px;}
+.tool-micro p{margin:0; font-size:0.92rem; color:var(--ink);}
+.tool-res{margin:0; font-size:0.87rem;}
+.tool-res a{color:var(--ink-soft);}
+.tool-res a:hover{color:var(--tool-accent);}
+.rtag{font-family:"IBM Plex Mono"; font-size:10px; text-transform:uppercase; color:var(--ink-faint); margin-right:6px;}
+.lang-flag{font-family:"IBM Plex Mono"; font-size:10px; text-transform:uppercase; letter-spacing:0.03em; color:var(--ink-faint); border:1px solid var(--line-strong); padding:1px 6px; margin-left:4px; white-space:nowrap;}
+footer.foot{border-top:1px solid var(--line); padding:30px 0 56px; color:var(--ink-faint); font-size:0.86rem;}
+footer.foot p{max-width:60ch; margin:0 0 8px;}
+footer.foot a{color:var(--ink-soft);}
+
+</style>
+<div class="page" style="--tool-accent:var(--accent-id); --tool-soft:var(--accent-id-soft);">
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow"><span class="tick"></span>MOOC PAO &middot; Caisse à outils &middot; préalable, hors progression</div>
+    <h1 class="title">Boîte à outils <em>InDesign</em></h1>
+    <div class="lede">
+      <p>La mise en page : gabarits, texte long, production, export. Cette page recense uniquement les outils, panneaux et commandes réellement utilisés dans les 20 séances du MOOC &mdash; pas l'intégralité de l'interface InDesign.</p>
+      <p><strong>À consulter avant de commencer</strong>, pas pendant : repérez chaque outil dans le logiciel, faites la micro-tâche associée (moins de 5&nbsp;minutes chacune), puis passez au suivant. Rien ici n'est noté ni obligatoire &mdash; c'est un raccourci pour ne plus perdre de temps à chercher un outil en séance.</p>
+    </div>
+    <nav class="crumbs"><a href="index.html">&larr; Retour au MOOC</a><span class="sep">/</span><a href="outils-photoshop.html">Photoshop</a><a href="outils-illustrator.html">Illustrator</a><span class="current">InDesign</span></nav>
+  </div>
+</header>
+
+<main class="tools wrap">
+  <div class="tool-count mono">23 outils &middot; triés du plus au moins fréquent dans le programme</div>
+  <div class="tool-list">
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Panneau Liens</h3>
+        <span class="tool-sessions mono">Vu en S01, S03, S04, S07, S12, S13, S15, S16, S20</span>
+      </div>
+      <p class="tool-desc">Le panneau Liens liste toutes les images placées dans un document InDesign et indique si elles sont à jour, modifiées ou manquantes.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Créez un document, placez une image (Fichier > Importer), puis ouvrez Fenêtre > Liens et observez son nom, son statut et sa résolution.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/be_fr/indesign/using/graphics-links.html" target="_blank" rel="noopener">Gestion des graphismes liés ou incorporés dans Adobe InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Pages maîtresses (gabarits) / Panneau Pages</h3>
+        <span class="tool-sessions mono">Vu en S02, S11, S18</span>
+      </div>
+      <p class="tool-desc">Une page maîtresse est un modèle où l'on place une fois les éléments récurrents (logo, numéro de page), répercutés sur les pages qui l'utilisent.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Créez un document de 3 pages, ouvrez le panneau Pages, double-cliquez sur la page maîtresse A, ajoutez un rectangle, puis vérifiez qu'il apparaît sur toutes les pages.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/ca_fr/indesign/using/parent-pages.html" target="_blank" rel="noopener">Utilisation de gabarits dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Export PDF (fonds perdus, marques de coupe, préréglages)</h3>
+        <span class="tool-sessions mono">Vu en S04, S19, S20</span>
+      </div>
+      <p class="tool-desc">L'export PDF transforme le document InDesign en fichier prêt à imprimer ou diffuser, avec des réglages de fonds perdus et de repères pour l'imprimeur.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Créez une page A4 avec un rectangle de couleur touchant un bord, puis exportez en PDF via Fichier > Exporter en cochant fonds perdus et repères de coupe.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/pdf-options.html" target="_blank" rel="noopener">Utilisation des options Adobe PDF pour exporter au format PDF dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Contrôle en amont (Preflight)</h3>
+        <span class="tool-sessions mono">Vu en S15, S19, S20</span>
+      </div>
+      <p class="tool-desc">Le Contrôle en amont surveille le document pour signaler les erreurs avant impression, comme une image en basse résolution ou une police manquante.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Placez une image très agrandie dans un document, ouvrez Fenêtre > Sortie > Contrôle en amont et repérez l'alerte de résolution insuffisante.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/preflighting-files-handoff.html" target="_blank" rel="noopener">Contrôle des fichiers dans InDesign en amont de l'envoi à un prestataire de services &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Panneau Calques</h3>
+        <span class="tool-sessions mono">Vu en S02, S17</span>
+      </div>
+      <p class="tool-desc">Le panneau Calques organise les éléments du document en couches indépendantes, valables sur toutes les pages, affichables ou verrouillables séparément.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Créez un document, ouvrez Fenêtre > Calques, ajoutez un second calque, placez-y un objet, puis masquez et réaffichez chaque calque tour à tour.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/layers.html" target="_blank" rel="noopener">Créer et utiliser des calques dans Adobe InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Panneau Nuancier</h3>
+        <span class="tool-sessions mono">Vu en S05</span>
+      </div>
+      <p class="tool-desc">Le panneau Nuancier stocke les couleurs nommées d'un document (dont les couleurs CMJN d'impression), pour les appliquer et les modifier partout à la fois.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Ouvrez Fenêtre > Couleur > Nuancier, créez une nouvelle nuance CMJN nommée, appliquez-la à un rectangle, puis modifiez la nuance et observez le rectangle changer.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/spot-process-colors.html" target="_blank" rel="noopener">Couleurs quadri CMJN dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Panneau Caractère</h3>
+        <span class="tool-sessions mono">Vu en S08</span>
+      </div>
+      <p class="tool-desc">Le panneau Caractère règle l'apparence du texte sélectionné : police, taille, interlignage, approche et crénage entre les lettres.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Tapez une phrase dans un bloc de texte, ouvrez Fenêtre > Texte et tableaux > Caractère, puis modifiez le corps et l'interlignage pour observer l'effet.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/kerning-tracking.html" target="_blank" rel="noopener">Crénage et tracking dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Styles d'objets</h3>
+        <span class="tool-sessions mono">Vu en S14</span>
+      </div>
+      <p class="tool-desc">Un style d'objet regroupe plusieurs réglages (fond, contour, ombre) en un seul effet nommé, applicable et modifiable d'un coup sur plusieurs cadres.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Mettez en forme un rectangle avec un contour et une ombre portée, enregistrez ce format comme style d'objet, puis appliquez-le à un second rectangle.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/ca_fr/indesign/using/object-styles.html" target="_blank" rel="noopener">Utilisation des styles d'objet pour mettre en forme les objets dans un document InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Sélecteur de contenu (Content Grabber)</h3>
+        <span class="tool-sessions mono">Vu en S03</span>
+      </div>
+      <p class="tool-desc">Le sélecteur de contenu est le petit cercle au centre d'une image placée : il déplace l'image dans son cadre sans bouger le cadre.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Placez une image plus grande que son cadre, cliquez sur le petit cercle au centre de l'image et faites-la glisser pour recadrer sans déplacer le cadre.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/frames-objects.html" target="_blank" rel="noopener">Modifier, masquer et exporter des objets et des blocs dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Objet > Ajustement (options d'adaptation du contenu)</h3>
+        <span class="tool-sessions mono">Vu en S03</span>
+      </div>
+      <p class="tool-desc">Les options d'ajustement décident comment une image se cale dans son cadre : remplir, ajuster proportionnellement ou centrer automatiquement.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Placez une image dans un cadre plus petit qu'elle, puis testez les commandes du menu Objet > Ajustement (adapter le contenu, centrer le contenu) une à une.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/indesign/desktop/add-graphics-and-media/manage-frames-and-objects/fit-object-to-frame.html" target="_blank" rel="noopener">Fit an object to its frame in InDesign &#8599;</a><span class="lang-flag">en anglais</span></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Outil Plume</h3>
+        <span class="tool-sessions mono">Vu en S03, S06</span>
+      </div>
+      <p class="tool-desc">L'outil Plume trace des lignes et des cadres de forme libre en posant des points ancrés reliés par des segments droits ou courbes.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Sélectionnez l'outil Plume et cliquez quatre points sur la page pour dessiner une forme fermée à angles droits, puis un cinquième point en faisant glisser pour créer une courbe.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/drawing-pen-tool.html" target="_blank" rel="noopener">Traçage de lignes avec l'outil Plume dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Panneau Habillage du texte</h3>
+        <span class="tool-sessions mono">Vu en S06, S10</span>
+      </div>
+      <p class="tool-desc">Le panneau Habillage du texte oblige le texte à contourner un objet ou une image plutôt que de passer derrière ou dessus.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Placez une image ronde au milieu d'un bloc de texte long, ouvrez Fenêtre > Habillage du texte et cliquez sur l'icône d'habillage limite au contour.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/indesign/desktop/format-and-style-text/composition-and-text-wrapping/apply-text-wrap.html" target="_blank" rel="noopener">Apply text wrap in InDesign &#8599;</a><span class="lang-flag">en anglais</span></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Styles de paragraphe</h3>
+        <span class="tool-sessions mono">Vu en S09</span>
+      </div>
+      <p class="tool-desc">Un style de paragraphe enregistre une mise en forme de texte (police, taille, espacements) sous un nom, à appliquer et modifier partout d'un coup.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Mettez en forme un titre, créez un style de paragraphe nommé « Titre » à partir de cette mise en forme, puis appliquez-le à un autre paragraphe.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/paragraph-character-styles.html" target="_blank" rel="noopener">Principes de base des styles de paragraphe et de caractère &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Table des matières</h3>
+        <span class="tool-sessions mono">Vu en S18</span>
+      </div>
+      <p class="tool-desc">La table des matières est un sommaire généré automatiquement à partir des styles de paragraphe utilisés (par exemple tous les titres) dans le document.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Créez un document de 3 pages avec un titre par page mis en forme avec le même style de paragraphe, puis générez une table des matières via Mise en page > Table des matières.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/creating-table-contents.html" target="_blank" rel="noopener">Création d'une table des matières dans Adobe InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Panneau Contrôle</h3>
+        <span class="tool-sessions mono">Vu en S07</span>
+      </div>
+      <p class="tool-desc">Le panneau Contrôle affiche en haut de l'écran les réglages de l'objet sélectionné, comme sa position, sa taille ou sa rotation.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Dessinez un rectangle, sélectionnez-le et saisissez une valeur d'angle de rotation directement dans le panneau Contrôle ou Propriétés en haut de l'écran.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/indesign/using/properties-panel.html" target="_blank" rel="noopener">Panneau Propriétés (InDesign) &#8599;</a><span class="lang-flag">en anglais</span></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Outil Sélection directe</h3>
+        <span class="tool-sessions mono">Vu en S07</span>
+      </div>
+      <p class="tool-desc">L'outil Sélection directe modifie le contenu ou les points d'ancrage d'un objet sans déplacer l'objet entier, contrairement à l'outil Sélection classique.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Placez une image dans un cadre, prenez l'outil Sélection directe (flèche blanche) et faites glisser l'image à l'intérieur de son cadre sans déplacer le cadre.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/frames-objects.html" target="_blank" rel="noopener">Modifier, masquer et exporter des objets et des blocs dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Enchaînement des blocs de texte (threading)</h3>
+        <span class="tool-sessions mono">Vu en S10</span>
+      </div>
+      <p class="tool-desc">L'enchaînement relie plusieurs blocs de texte entre eux pour que le texte trop long pour le premier bloc continue automatiquement dans le suivant.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Créez deux blocs de texte vides côte à côte, collez un long paragraphe dans le premier, puis cliquez sur son port de sortie rouge et sur le second bloc pour enchaîner le texte.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/threading-text.html" target="_blank" rel="noopener">Liaison de blocs de texte dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Marges et colonnes</h3>
+        <span class="tool-sessions mono">Vu en S11</span>
+      </div>
+      <p class="tool-desc">Les marges définissent l'espace vide autour du contenu d'une page, et les colonnes divisent cet espace en bandes verticales séparées par une gouttière.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Créez un nouveau document et, dans la boîte de dialogue, réglez les marges à 15 mm et le nombre de colonnes à 3 avec une gouttière de 5 mm.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/be_fr/indesign/using/creating-documents.html" target="_blank" rel="noopener">Création de documents dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Substitution locale de gabarit</h3>
+        <span class="tool-sessions mono">Vu en S11</span>
+      </div>
+      <p class="tool-desc">La substitution locale modifie un élément venu d'une page maîtresse sur une seule page, sans toucher aux autres pages utilisant le même gabarit.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Sur une page utilisant une page maîtresse avec un rectangle, faites Ctrl/Cmd+Maj+clic sur ce rectangle pour le détacher du gabarit, puis changez sa couleur sur cette seule page.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/ca_fr/indesign/using/parent-pages.html" target="_blank" rel="noopener">Utilisation de gabarits dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Numérotation et sections de page</h3>
+        <span class="tool-sessions mono">Vu en S18</span>
+      </div>
+      <p class="tool-desc">Les sections de page changent le style de numérotation (romain, arabe) ou redémarrent la numérotation à un endroit choisi du document.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Créez un document de 5 pages numérotées, sur la page 3 ouvrez Pages > Options de numérotation et de section et faites-la repartir en chiffres romains à 1.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/numbering-pages-chapters-sections.html" target="_blank" rel="noopener">Numérotation des pages, chapitres et sections dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Fusion de données (Data Merge)</h3>
+        <span class="tool-sessions mono">Vu en S18</span>
+      </div>
+      <p class="tool-desc">La fusion de données génère une série de documents personnalisés (étiquettes, cartes) en combinant un gabarit InDesign avec un fichier de données type tableur.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Créez un mini fichier CSV avec une colonne « Prenom » et 3 lignes, puis dans Fenêtre > Utilitaires > Fusion de données sélectionnez ce fichier et glissez le champ dans un bloc de texte.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/data-merge.html" target="_blank" rel="noopener">Fusion de données pour créer des lettres, des enveloppes ou des étiquettes d'adresses dans Adobe InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Aperçu des séparations et surimpression</h3>
+        <span class="tool-sessions mono">Vu en S19</span>
+      </div>
+      <p class="tool-desc">L'aperçu des séparations affiche à l'écran chaque plaque d'encre (cyan, magenta, jaune, noir) séparément, pour vérifier un document avant une impression offset.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Ouvrez un document avec un objet coloré, allez dans Fenêtre > Sortie > Aperçu des séparations, passez en mode Séparations et masquez tour à tour chaque plaque de couleur.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/using/preparing-print-separations.html" target="_blank" rel="noopener">Préparation à l'impression des séparations dans InDesign &#8599;</a></p>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head">
+        <h3 class="tool-name">Mode Aperçu</h3>
+        <span class="tool-sessions mono">Vu en S17</span>
+      </div>
+      <p class="tool-desc">Le Mode Aperçu affiche la page telle qu'elle sera imprimée ou exportée, en masquant les repères, les blocs vides et les autres éléments d'interface.</p>
+      <div class="tool-micro">
+        <span class="mm-label">Micro-tâche</span>
+        <p>Sur une page avec des repères et un cadre vide visibles, appuyez sur la touche W pour passer en Mode Aperçu, puis appuyez de nouveau sur W pour revenir en mode Normal.</p>
+      </div>
+      <p class="tool-res"><span class="rtag">Adobe&nbsp;&middot;</span><a href="https://helpx.adobe.com/fr/indesign/desktop/get-started/settings-and-preferences/change-screen-modes.html" target="_blank" rel="noopener">Changement de mode d'écran dans InDesign &#8599;</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong style="color:var(--ink-soft)">Caisse à outils InDesign</strong> &mdash; annexe au <a href="index.html">MOOC PAO</a>, BTS Communication. Liens vers la documentation officielle Adobe (helpx.adobe.com), en français quand une version fiable existe, sinon en anglais (mention explicite). Vérifiés le 8&nbsp;septembre 2026.</p>
+  </div>
+</footer>
+</div>
