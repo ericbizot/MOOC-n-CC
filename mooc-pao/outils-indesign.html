@@ -72,6 +72,35 @@ main.tools{padding:40px 0 60px;}
 .tool-res a{color:var(--ink-soft);}
 .tool-res a:hover{color:var(--tool-accent);}
 .rtag{font-family:"IBM Plex Mono"; font-size:10px; text-transform:uppercase; color:var(--ink-faint); margin-right:6px;}
+.tool-row{display:flex; gap:18px; align-items:stretch; margin-bottom:14px; flex-wrap:wrap;}
+.tool-row .tool-body{flex:1; min-width:220px;}
+.locate-panel{flex:none; width:190px; border:1px solid var(--line-strong); border-radius:10px; background:var(--tool-soft); padding:12px 12px 13px; display:flex; flex-direction:column; align-items:center; gap:10px;}
+.locate-kicker{font-family:"IBM Plex Mono"; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--tool-accent); text-align:center;}
+.locator-inner{display:flex; flex-direction:column; align-items:center; gap:4px;}
+.tb-more{font-family:"IBM Plex Mono"; font-size:9.5px; color:var(--ink-faint); text-align:center; line-height:1.3;}
+.tb-more.tb-end{font-style:italic;}
+.locator-menu{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:5px 2px; font-family:"IBM Plex Mono"; font-size:11px;}
+.menu-chip{border:1px solid var(--line-strong); background:var(--paper); color:var(--ink-soft); padding:3px 7px; white-space:nowrap; border-radius:3px;}
+.menu-chip.final{border-color:var(--tool-accent); background:var(--paper-raised); color:var(--ink); font-weight:700;}
+.menu-sep{color:var(--ink-faint); font-size:13px;}
+.locate-shortcut{width:100%; padding-top:10px; border-top:1px dashed var(--line-strong); display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center;}
+.locate-shortcut .sk-label{font-family:"IBM Plex Mono"; color:var(--ink-faint); text-transform:uppercase; font-size:9.5px; letter-spacing:0.06em;}
+.locate-shortcut .combo{display:inline-flex; align-items:center; gap:3px; flex-wrap:wrap; justify-content:center;}
+.locate-shortcut .combo-sep{color:var(--ink-faint); margin:0 6px;}
+.locate-shortcut kbd.key{display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; padding:0 6px; font-family:"IBM Plex Mono"; font-size:12px; font-weight:700; font-style:normal; background:var(--paper-raised); color:var(--ink); border:1px solid var(--line-strong); border-bottom-width:3px; border-radius:5px; box-shadow:0 1px 0 var(--line);}
+.locate-shortcut .key-plus{color:var(--ink-faint); font-size:11px; font-weight:600;}
+.locate-shortcut .combo-label{display:block; font-family:"IBM Plex Sans"; font-size:9.5px; color:var(--ink-faint); margin-top:2px;}
+.locate-shortcut .sk-note{font-family:"IBM Plex Sans"; font-size:10.5px; color:var(--ink-soft); line-height:1.35;}
+.locate-shortcut.none .sk-note{color:var(--ink-faint); font-style:italic;}
+.legend{margin-top:20px; border:1px solid var(--line-strong); border-radius:10px; background:var(--paper-raised); padding:16px 18px 18px;}
+.legend .lg-title{font-family:"IBM Plex Mono"; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--tool-accent); margin-bottom:12px;}
+.legend .lg-items{display:flex; flex-wrap:wrap; gap:14px 26px;}
+.legend .lg-item{display:flex; align-items:flex-start; gap:10px; font-family:"IBM Plex Sans"; font-size:12.5px; color:var(--ink-soft); max-width:300px;}
+.legend .lg-swatch{flex:none; width:30px; height:26px; border-radius:5px; border:2px solid var(--tool-accent); background:var(--tool-soft); display:inline-flex; align-items:center; justify-content:center; font-family:"IBM Plex Mono"; font-size:12px; font-weight:700; color:var(--ink); margin-top:1px;}
+.legend .lg-text{flex:1; min-width:0; line-height:1.4;}
+.legend .lg-note{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line-strong); font-size:12.5px; color:var(--ink-soft);}
+.legend .lg-note strong{color:var(--ink);}
+@media (max-width:480px){.locate-panel{width:100%;}}
 .lang-flag{font-family:"IBM Plex Mono"; font-size:10px; text-transform:uppercase; letter-spacing:0.03em; color:var(--ink-faint); border:1px solid var(--line-strong); padding:1px 6px; margin-left:4px; white-space:nowrap;}
 footer.foot{border-top:1px solid var(--line); padding:30px 0 56px; color:var(--ink-faint); font-size:0.86rem;}
 footer.foot p{max-width:60ch; margin:0 0 8px;}
@@ -85,21 +114,35 @@ footer.foot a{color:var(--ink-soft);}
     <h1 class="title">Boîte à outils <em>InDesign</em></h1>
     <div class="lede">
       <p>La mise en page : gabarits, texte long, production, export. Cette page recense uniquement les outils, panneaux et commandes réellement utilisés dans les 20 séances du MOOC &mdash; pas l'intégralité de l'interface InDesign.</p>
-      <p><strong>À consulter avant de commencer</strong>, pas pendant : repérez chaque outil dans le logiciel, faites la micro-tâche associée (moins de 5&nbsp;minutes chacune), puis passez au suivant. Rien ici n'est noté ni obligatoire &mdash; c'est un raccourci pour ne plus perdre de temps à chercher un outil en séance.</p>
+      <p><strong>À consulter avant de commencer</strong>, pas pendant : repérez chaque outil dans le logiciel grâce au schéma de repérage, faites la micro-tâche associée (moins de 5&nbsp;minutes chacune), puis passez au suivant. Rien ici n'est noté ni obligatoire &mdash; c'est un raccourci pour ne plus perdre de temps à chercher un outil en séance.</p>
     </div>
     <nav class="crumbs"><a href="index.html">&larr; Retour au MOOC</a><span class="sep">/</span><a href="outils-photoshop.html">Photoshop</a><a href="outils-illustrator.html">Illustrator</a><span class="current">InDesign</span></nav>
+    <div class="legend">
+      <div class="lg-title">Comment lire les schémas de repérage</div>
+      <div class="lg-items">
+        <div class="lg-item"><span class="lg-swatch">A</span> <span class="lg-text">Pour un <strong style="color:var(--ink)">outil de la barre</strong> : sa position réelle est mise en évidence, avec ses voisins directs pour se repérer d'un coup d'œil.</span></div>
+        <div class="lg-item"><span class="lg-swatch" style="border-radius:50%; font-size:16px;">&#9656;</span> <span class="lg-text">Ce petit triangle = d'autres outils sont cachés derrière (clic maintenu pour les faire apparaître).</span></div>
+        <div class="lg-item"><span class="lg-swatch" style="font-size:15px;">&rsaquo;</span> <span class="lg-text">Pour un <strong style="color:var(--ink)">panneau, une commande ou une fonction IA</strong> : le chemin de menu à suivre, dernière étape en surbrillance.</span></div>
+      </div>
+      <p class="lg-note"><strong>Sur les raccourcis :</strong> dans InDesign, le raccourci d'un <em>outil</em> est toujours une touche seule, sans Ctrl ni Cmd (ex. <kbd class="key" style="vertical-align:middle;">A</kbd> pour Sélection directe) &mdash; ce n'est pas une donnée incomplète, c'est la convention du logiciel. Les <em>commandes de menu</em>, elles, utilisent souvent une combinaison (ex. <kbd class="key" style="vertical-align:middle;">Ctrl</kbd><span class="key-plus">+</span><kbd class="key" style="vertical-align:middle;">T</kbd>) ou n'ont parfois aucun raccourci par défaut &mdash; c'est alors indiqué explicitement.</p>
+    </div>
   </div>
 </header>
 
 <main class="tools wrap">
-  <div class="tool-count mono">23 outils &middot; triés du plus au moins fréquent dans le programme</div>
+  <div class="tool-count mono">23 outils &middot; triés du plus au moins fréquent dans le programme &middot; schémas de repérage, pas des captures d'écran</div>
   <div class="tool-list">
     <article class="tool-card">
       <div class="tool-head">
         <h3 class="tool-name">Panneau Liens</h3>
         <span class="tool-sessions mono">Vu en S01, S03, S04, S07, S12, S13, S15, S16, S20</span>
       </div>
-      <p class="tool-desc">Le panneau Liens liste toutes les images placées dans un document InDesign et indique si elles sont à jour, modifiées ou manquantes.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Liens</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Pas de raccourci direct — uniquement via le menu Fenêtre.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Le panneau Liens liste toutes les images placées dans un document InDesign et indique si elles sont à jour, modifiées ou manquantes.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Créez un document, placez une image (Fichier > Importer), puis ouvrez Fenêtre > Liens et observez son nom, son statut et sa résolution.</p>
@@ -112,7 +155,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Pages maîtresses (gabarits) / Panneau Pages</h3>
         <span class="tool-sessions mono">Vu en S02, S11, S18</span>
       </div>
-      <p class="tool-desc">Une page maîtresse est un modèle où l'on place une fois les éléments récurrents (logo, numéro de page), répercutés sur les pages qui l'utilisent.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Pages</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">F12</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Une page maîtresse est un modèle où l'on place une fois les éléments récurrents (logo, numéro de page), répercutés sur les pages qui l'utilisent.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Créez un document de 3 pages, ouvrez le panneau Pages, double-cliquez sur la page maîtresse A, ajoutez un rectangle, puis vérifiez qu'il apparaît sur toutes les pages.</p>
@@ -125,7 +173,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Export PDF (fonds perdus, marques de coupe, préréglages)</h3>
         <span class="tool-sessions mono">Vu en S04, S19, S20</span>
       </div>
-      <p class="tool-desc">L'export PDF transforme le document InDesign en fichier prêt à imprimer ou diffuser, avec des réglages de fonds perdus et de repères pour l'imprimeur.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fichier</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Exporter…</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">Ctrl</kbd><span class="key-plus">+</span><kbd class="key">E</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">L'export PDF transforme le document InDesign en fichier prêt à imprimer ou diffuser, avec des réglages de fonds perdus et de repères pour l'imprimeur.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Créez une page A4 avec un rectangle de couleur touchant un bord, puis exportez en PDF via Fichier > Exporter en cochant fonds perdus et repères de coupe.</p>
@@ -138,7 +191,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Contrôle en amont (Preflight)</h3>
         <span class="tool-sessions mono">Vu en S15, S19, S20</span>
       </div>
-      <p class="tool-desc">Le Contrôle en amont surveille le document pour signaler les erreurs avant impression, comme une image en basse résolution ou une police manquante.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip">Sortie</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Contrôle en amont</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">Ctrl</kbd><span class="key-plus">+</span><kbd class="key">Alt</kbd><span class="key-plus">+</span><kbd class="key">Shift</kbd><span class="key-plus">+</span><kbd class="key">O</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Le Contrôle en amont surveille le document pour signaler les erreurs avant impression, comme une image en basse résolution ou une police manquante.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Placez une image très agrandie dans un document, ouvrez Fenêtre > Sortie > Contrôle en amont et repérez l'alerte de résolution insuffisante.</p>
@@ -151,7 +209,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Panneau Calques</h3>
         <span class="tool-sessions mono">Vu en S02, S17</span>
       </div>
-      <p class="tool-desc">Le panneau Calques organise les éléments du document en couches indépendantes, valables sur toutes les pages, affichables ou verrouillables séparément.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Calques</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">F7</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Le panneau Calques organise les éléments du document en couches indépendantes, valables sur toutes les pages, affichables ou verrouillables séparément.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Créez un document, ouvrez Fenêtre > Calques, ajoutez un second calque, placez-y un objet, puis masquez et réaffichez chaque calque tour à tour.</p>
@@ -164,7 +227,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Panneau Nuancier</h3>
         <span class="tool-sessions mono">Vu en S05</span>
       </div>
-      <p class="tool-desc">Le panneau Nuancier stocke les couleurs nommées d'un document (dont les couleurs CMJN d'impression), pour les appliquer et les modifier partout à la fois.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip">Couleur</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Nuancier</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">F5</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Le panneau Nuancier stocke les couleurs nommées d'un document (dont les couleurs CMJN d'impression), pour les appliquer et les modifier partout à la fois.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Ouvrez Fenêtre > Couleur > Nuancier, créez une nouvelle nuance CMJN nommée, appliquez-la à un rectangle, puis modifiez la nuance et observez le rectangle changer.</p>
@@ -177,7 +245,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Panneau Caractère</h3>
         <span class="tool-sessions mono">Vu en S08</span>
       </div>
-      <p class="tool-desc">Le panneau Caractère règle l'apparence du texte sélectionné : police, taille, interlignage, approche et crénage entre les lettres.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip">Texte et tableaux</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Caractère</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">Ctrl</kbd><span class="key-plus">+</span><kbd class="key">T</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Le panneau Caractère règle l'apparence du texte sélectionné : police, taille, interlignage, approche et crénage entre les lettres.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Tapez une phrase dans un bloc de texte, ouvrez Fenêtre > Texte et tableaux > Caractère, puis modifiez le corps et l'interlignage pour observer l'effet.</p>
@@ -190,7 +263,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Styles d'objets</h3>
         <span class="tool-sessions mono">Vu en S14</span>
       </div>
-      <p class="tool-desc">Un style d'objet regroupe plusieurs réglages (fond, contour, ombre) en un seul effet nommé, applicable et modifiable d'un coup sur plusieurs cadres.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip">Styles</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Styles d'objets</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">Ctrl</kbd><span class="key-plus">+</span><kbd class="key">F7</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Un style d'objet regroupe plusieurs réglages (fond, contour, ombre) en un seul effet nommé, applicable et modifiable d'un coup sur plusieurs cadres.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Mettez en forme un rectangle avec un contour et une ombre portée, enregistrez ce format comme style d'objet, puis appliquez-le à un second rectangle.</p>
@@ -203,7 +281,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Sélecteur de contenu (Content Grabber)</h3>
         <span class="tool-sessions mono">Vu en S03</span>
       </div>
-      <p class="tool-desc">Le sélecteur de contenu est le petit cercle au centre d'une image placée : il déplace l'image dans son cadre sans bouger le cadre.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Outil Sélection (V)</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">cercle au centre de l'image placée</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Apparaît automatiquement au survol de l'image avec l'outil Sélection — pas un raccourci à retenir.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Le sélecteur de contenu est le petit cercle au centre d'une image placée : il déplace l'image dans son cadre sans bouger le cadre.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Placez une image plus grande que son cadre, cliquez sur le petit cercle au centre de l'image et faites-la glisser pour recadrer sans déplacer le cadre.</p>
@@ -216,7 +299,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Objet > Ajustement (options d'adaptation du contenu)</h3>
         <span class="tool-sessions mono">Vu en S03</span>
       </div>
-      <p class="tool-desc">Les options d'ajustement décident comment une image se cale dans son cadre : remplir, ajuster proportionnellement ou centrer automatiquement.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Objet</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Ajustement</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Pas de raccourci direct — uniquement via le menu.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Les options d'ajustement décident comment une image se cale dans son cadre : remplir, ajuster proportionnellement ou centrer automatiquement.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Placez une image dans un cadre plus petit qu'elle, puis testez les commandes du menu Objet > Ajustement (adapter le contenu, centrer le contenu) une à une.</p>
@@ -229,7 +317,16 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Outil Plume</h3>
         <span class="tool-sessions mono">Vu en S03, S06</span>
       </div>
-      <p class="tool-desc">L'outil Plume trace des lignes et des cadres de forme libre en posant des points ancrés reliés par des segments droits ou courbes.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Barre d'outils &middot; 3/10</div><div class="locator-inner locator-toolbar">
+      <div class="tb-more tb-end">sommet de la barre</div>
+      <svg width="40" height="254" viewBox="0 0 40 254" role="img" aria-label="Position dans la barre d'outils"><rect x="1" y="0" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="15.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">V</text><rect x="1" y="37" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="52.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">A</text><rect x="1" y="74" width="38" height="30" rx="5" fill="var(--accent-id)" stroke="var(--accent-id)" stroke-width="2.5"/><text x="20.0" y="89.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="var(--paper)">P</text><path d="M 30 97 L 37 97 L 37 104 Z" fill="var(--paper)"/><rect x="1" y="111" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="126.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">T</text><path d="M 30 134 L 37 134 L 37 141 Z" fill="var(--ink-faint)"/><rect x="1" y="148" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="163.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">N</text><path d="M 30 171 L 37 171 L 37 178 Z" fill="var(--ink-faint)"/><rect x="1" y="185" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="200.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">M</text><path d="M 30 208 L 37 208 L 37 215 Z" fill="var(--ink-faint)"/><rect x="1" y="222" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="237.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">F</text><path d="M 30 245 L 37 245 L 37 252 Z" fill="var(--ink-faint)"/></svg>
+      <div class="tb-more">&darr; 3 en dessous</div>
+    </div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">P</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">L'outil Plume trace des lignes et des cadres de forme libre en posant des points ancrés reliés par des segments droits ou courbes.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Sélectionnez l'outil Plume et cliquez quatre points sur la page pour dessiner une forme fermée à angles droits, puis un cinquième point en faisant glisser pour créer une courbe.</p>
@@ -242,7 +339,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Panneau Habillage du texte</h3>
         <span class="tool-sessions mono">Vu en S06, S10</span>
       </div>
-      <p class="tool-desc">Le panneau Habillage du texte oblige le texte à contourner un objet ou une image plutôt que de passer derrière ou dessus.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Habillage du texte</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">Ctrl</kbd><span class="key-plus">+</span><kbd class="key">Shift</kbd><span class="key-plus">+</span><kbd class="key">F8</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Le panneau Habillage du texte oblige le texte à contourner un objet ou une image plutôt que de passer derrière ou dessus.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Placez une image ronde au milieu d'un bloc de texte long, ouvrez Fenêtre > Habillage du texte et cliquez sur l'icône d'habillage limite au contour.</p>
@@ -255,7 +357,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Styles de paragraphe</h3>
         <span class="tool-sessions mono">Vu en S09</span>
       </div>
-      <p class="tool-desc">Un style de paragraphe enregistre une mise en forme de texte (police, taille, espacements) sous un nom, à appliquer et modifier partout d'un coup.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip">Styles</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Styles de paragraphe</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">F10</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Un style de paragraphe enregistre une mise en forme de texte (police, taille, espacements) sous un nom, à appliquer et modifier partout d'un coup.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Mettez en forme un titre, créez un style de paragraphe nommé « Titre » à partir de cette mise en forme, puis appliquez-le à un autre paragraphe.</p>
@@ -268,7 +375,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Table des matières</h3>
         <span class="tool-sessions mono">Vu en S18</span>
       </div>
-      <p class="tool-desc">La table des matières est un sommaire généré automatiquement à partir des styles de paragraphe utilisés (par exemple tous les titres) dans le document.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Mise en page</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Table des matières…</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Pas de raccourci direct — uniquement via le menu.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">La table des matières est un sommaire généré automatiquement à partir des styles de paragraphe utilisés (par exemple tous les titres) dans le document.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Créez un document de 3 pages avec un titre par page mis en forme avec le même style de paragraphe, puis générez une table des matières via Mise en page > Table des matières.</p>
@@ -281,7 +393,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Panneau Contrôle</h3>
         <span class="tool-sessions mono">Vu en S07</span>
       </div>
-      <p class="tool-desc">Le panneau Contrôle affiche en haut de l'écran les réglages de l'objet sélectionné, comme sa position, sa taille ou sa rotation.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Contrôle</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Affiché en permanence par défaut, sous la barre de menus.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Le panneau Contrôle affiche en haut de l'écran les réglages de l'objet sélectionné, comme sa position, sa taille ou sa rotation.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Dessinez un rectangle, sélectionnez-le et saisissez une valeur d'angle de rotation directement dans le panneau Contrôle ou Propriétés en haut de l'écran.</p>
@@ -294,7 +411,16 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Outil Sélection directe</h3>
         <span class="tool-sessions mono">Vu en S07</span>
       </div>
-      <p class="tool-desc">L'outil Sélection directe modifie le contenu ou les points d'ancrage d'un objet sans déplacer l'objet entier, contrairement à l'outil Sélection classique.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Barre d'outils &middot; 2/10</div><div class="locator-inner locator-toolbar">
+      <div class="tb-more tb-end">sommet de la barre</div>
+      <svg width="40" height="254" viewBox="0 0 40 254" role="img" aria-label="Position dans la barre d'outils"><rect x="1" y="0" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="15.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">V</text><rect x="1" y="37" width="38" height="30" rx="5" fill="var(--accent-id)" stroke="var(--accent-id)" stroke-width="2.5"/><text x="20.0" y="52.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="var(--paper)">A</text><rect x="1" y="74" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="89.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">P</text><path d="M 30 97 L 37 97 L 37 104 Z" fill="var(--ink-faint)"/><rect x="1" y="111" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="126.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">T</text><path d="M 30 134 L 37 134 L 37 141 Z" fill="var(--ink-faint)"/><rect x="1" y="148" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="163.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">N</text><path d="M 30 171 L 37 171 L 37 178 Z" fill="var(--ink-faint)"/><rect x="1" y="185" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="200.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">M</text><path d="M 30 208 L 37 208 L 37 215 Z" fill="var(--ink-faint)"/><rect x="1" y="222" width="38" height="30" rx="5" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1"/><text x="20.0" y="237.0" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="var(--ink-soft)">F</text><path d="M 30 245 L 37 245 L 37 252 Z" fill="var(--ink-faint)"/></svg>
+      <div class="tb-more">&darr; 3 en dessous</div>
+    </div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">A</kbd></span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">L'outil Sélection directe modifie le contenu ou les points d'ancrage d'un objet sans déplacer l'objet entier, contrairement à l'outil Sélection classique.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Placez une image dans un cadre, prenez l'outil Sélection directe (flèche blanche) et faites glisser l'image à l'intérieur de son cadre sans déplacer le cadre.</p>
@@ -307,7 +433,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Enchaînement des blocs de texte (threading)</h3>
         <span class="tool-sessions mono">Vu en S10</span>
       </div>
-      <p class="tool-desc">L'enchaînement relie plusieurs blocs de texte entre eux pour que le texte trop long pour le premier bloc continue automatiquement dans le suivant.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Outil Sélection (V)</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">port de sortie rouge du bloc de texte</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Pas un raccourci clavier — clic sur le port de sortie rouge du bloc, puis clic sur le bloc suivant.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">L'enchaînement relie plusieurs blocs de texte entre eux pour que le texte trop long pour le premier bloc continue automatiquement dans le suivant.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Créez deux blocs de texte vides côte à côte, collez un long paragraphe dans le premier, puis cliquez sur son port de sortie rouge et sur le second bloc pour enchaîner le texte.</p>
@@ -320,7 +451,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Marges et colonnes</h3>
         <span class="tool-sessions mono">Vu en S11</span>
       </div>
-      <p class="tool-desc">Les marges définissent l'espace vide autour du contenu d'une page, et les colonnes divisent cet espace en bandes verticales séparées par une gouttière.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Mise en page</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Marges et colonnes…</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Pas de raccourci direct — uniquement via le menu.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Les marges définissent l'espace vide autour du contenu d'une page, et les colonnes divisent cet espace en bandes verticales séparées par une gouttière.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Créez un nouveau document et, dans la boîte de dialogue, réglez les marges à 15 mm et le nombre de colonnes à 3 avec une gouttière de 5 mm.</p>
@@ -333,7 +469,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Substitution locale de gabarit</h3>
         <span class="tool-sessions mono">Vu en S11</span>
       </div>
-      <p class="tool-desc">La substitution locale modifie un élément venu d'une page maîtresse sur une seule page, sans toucher aux autres pages utilisant le même gabarit.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Page normale</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">élément venu de la page maîtresse</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">Ctrl</kbd><span class="key-plus">+</span><kbd class="key">Shift</kbd><span class="key-plus">+</span><kbd class="key">clic</kbd></span><span class="sk-note">Sur l'élément de gabarit à détacher, directement sur la page.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">La substitution locale modifie un élément venu d'une page maîtresse sur une seule page, sans toucher aux autres pages utilisant le même gabarit.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Sur une page utilisant une page maîtresse avec un rectangle, faites Ctrl/Cmd+Maj+clic sur ce rectangle pour le détacher du gabarit, puis changez sa couleur sur cette seule page.</p>
@@ -346,7 +487,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Numérotation et sections de page</h3>
         <span class="tool-sessions mono">Vu en S18</span>
       </div>
-      <p class="tool-desc">Les sections de page changent le style de numérotation (romain, arabe) ou redémarrent la numérotation à un endroit choisi du document.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Pages</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Options de numérotation et de section…</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Pas de raccourci direct — uniquement via le menu.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Les sections de page changent le style de numérotation (romain, arabe) ou redémarrent la numérotation à un endroit choisi du document.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Créez un document de 5 pages numérotées, sur la page 3 ouvrez Pages > Options de numérotation et de section et faites-la repartir en chiffres romains à 1.</p>
@@ -359,7 +505,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Fusion de données (Data Merge)</h3>
         <span class="tool-sessions mono">Vu en S18</span>
       </div>
-      <p class="tool-desc">La fusion de données génère une série de documents personnalisés (étiquettes, cartes) en combinant un gabarit InDesign avec un fichier de données type tableur.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip">Utilitaires</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Fusion de données</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Pas de raccourci direct — uniquement via le menu.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">La fusion de données génère une série de documents personnalisés (étiquettes, cartes) en combinant un gabarit InDesign avec un fichier de données type tableur.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Créez un mini fichier CSV avec une colonne « Prenom » et 3 lignes, puis dans Fenêtre > Utilitaires > Fusion de données sélectionnez ce fichier et glissez le champ dans un bloc de texte.</p>
@@ -372,7 +523,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Aperçu des séparations et surimpression</h3>
         <span class="tool-sessions mono">Vu en S19</span>
       </div>
-      <p class="tool-desc">L'aperçu des séparations affiche à l'écran chaque plaque d'encre (cyan, magenta, jaune, noir) séparément, pour vérifier un document avant une impression offset.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Fenêtre</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip">Sortie</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Aperçu des séparations</span></div><div class="locate-shortcut none"><span class="sk-label">Raccourci</span><span class="sk-note">Pas de raccourci direct — uniquement via le menu.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">L'aperçu des séparations affiche à l'écran chaque plaque d'encre (cyan, magenta, jaune, noir) séparément, pour vérifier un document avant une impression offset.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Ouvrez un document avec un objet coloré, allez dans Fenêtre > Sortie > Aperçu des séparations, passez en mode Séparations et masquez tour à tour chaque plaque de couleur.</p>
@@ -385,7 +541,12 @@ footer.foot a{color:var(--ink-soft);}
         <h3 class="tool-name">Mode Aperçu</h3>
         <span class="tool-sessions mono">Vu en S17</span>
       </div>
-      <p class="tool-desc">Le Mode Aperçu affiche la page telle qu'elle sera imprimée ou exportée, en masquant les repères, les blocs vides et les autres éléments d'interface.</p>
+      <div class="tool-row">
+        <div class="locate-panel"><div class="locate-kicker">Chemin de menu</div><div class="locator-inner locator-menu"><span class="menu-chip">Affichage</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip">Mode d'écran</span><span class="menu-sep">&rsaquo;</span><span class="menu-chip final">Aperçu</span></div><div class="locate-shortcut"><span class="sk-label">Raccourci</span><span class="combo"><kbd class="key">W</kbd></span><span class="sk-note">Sans texte sélectionné.</span></div></div>
+        <div class="tool-body">
+          <p class="tool-desc">Le Mode Aperçu affiche la page telle qu'elle sera imprimée ou exportée, en masquant les repères, les blocs vides et les autres éléments d'interface.</p>
+        </div>
+      </div>
       <div class="tool-micro">
         <span class="mm-label">Micro-tâche</span>
         <p>Sur une page avec des repères et un cadre vide visibles, appuyez sur la touche W pour passer en Mode Aperçu, puis appuyez de nouveau sur W pour revenir en mode Normal.</p>
