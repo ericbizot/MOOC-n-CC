@@ -227,22 +227,66 @@
                 </div>
             </article>
 
-            <!-- MOOC 10 -->
-            <article class="mooc-card coming-soon" style="--card-color: #3a3a1a; --card-color-light: #5a5a2a;">
+            <!-- MOOC 10 : MARTINE FAIT SA PRÉSIDENTIELLE -->
+            <style>
+            /* Bande de téléchargement — test pour la future rénovation du portail */
+            .card-download-band {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                padding: 0.65rem 1.75rem;
+                background: rgba(255,255,255,0.03);
+                border-top: 1px solid var(--border-subtle);
+                font-size: 0.78rem;
+                color: var(--text-secondary);
+                flex-wrap: wrap;
+            }
+            .card-download-band .dl-icon { opacity: .7; }
+            .card-download-band .dl-link {
+                margin-left: auto;
+                color: var(--card-color-light);
+                text-decoration: none;
+                font-weight: 600;
+                border: 1px solid var(--card-color);
+                padding: 0.3rem 0.7rem;
+                border-radius: 5px;
+                white-space: nowrap;
+                transition: background .2s, color .2s;
+            }
+            .card-download-band .dl-link:hover {
+                background: var(--card-color);
+                color: #fff;
+            }
+            @media (max-width: 768px) {
+                .card-download-band { flex-direction: column; align-items: flex-start; }
+                .card-download-band .dl-link { margin-left: 0; }
+            }
+            </style>
+            <article class="mooc-card active" style="--card-color: #7a1f2b; --card-color-light: #b03a4a;">
                 <div class="card-header">
                     <span class="card-number">10</span>
-                    <h3 class="card-title">MOOC 10</h3>
-                    <p class="card-theme">Thématique à venir</p>
+                    <h3 class="card-title">Martine fait sa présidentielle</h3>
+                    <p class="card-theme">Escape-game sur la communication politique · BTS Communication</p>
                 </div>
                 <div class="card-body">
-                    <p class="card-description">Ce parcours est en cours de développement. Restez connecté.</p>
+                    <p class="card-description">
+                        Pilotez une candidate à la présidentielle : éliminez 10 rencontres sur 30,
+                        répondez avec 20 valeurs à votre disposition, et voyez vos choix se
+                        transformer en discours — avec, à chaque étape, l'explication chiffrée
+                        du score obtenu.
+                    </p>
                     <div class="card-meta">
                         <span class="card-status">
-                            <span class="status-indicator"></span>
-                            <span>Prochainement</span>
+                            <span class="status-indicator active"></span>
+                            <span>Disponible</span>
                         </span>
-                        <button class="card-button disabled">Bientôt disponible</button>
+                        <a href="martine-presidentielle/index.html" class="card-button">Accéder au MOOC</a>
                     </div>
+                </div>
+                <div class="card-download-band">
+                    <span class="dl-icon">⬇</span>
+                    <span>Jouable aussi hors connexion</span>
+                    <a href="martine-presidentielle/martine-presidentielle-jeu.zip" class="dl-link" download>Télécharger le jeu (.zip, ~21 Mo)</a>
                 </div>
             </article>
 
